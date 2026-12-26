@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #253047;
+    transition: background-color 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(30, 50, 80, 0.10);
+}
+
+.page-header { text-align: center; margin-bottom: 28px; }
+h1 { margin-top: 0; color: #315da8; transition: color 0.3s ease; }
+h2 { margin-top: 0; color: #315da8; }
+.intro, .section-description { line-height: 1.5; color: #596579; }
+
+.forms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.form-section, .settings-section {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #dce4f0;
+    border-radius: 12px;
+    background: #fbfcff;
+}
+
+.field { margin-bottom: 16px; }
+label { display: block; margin-bottom: 7px; font-weight: bold; }
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #c8d2e1;
+    border-radius: 7px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #9bb9ed;
+    border-color: #315da8;
+}
+
+textarea { resize: vertical; }
+
+button {
+    min-height: 44px;
+    margin-top: 5px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #315da8;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover { background: #244982; }
+.error { display: block; min-height: 16px; margin-top: 5px; color: #c62828; }
+.result { margin-bottom: 0; line-height: 1.5; color: #24633b; white-space: pre-line; overflow-wrap: anywhere; }
+.settings-section { margin-top: 24px; }
+.settings-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-footer { margin-top: 22px; text-align: center; color: #788397; font-size: 13px; }
+
+/* 1200px и выше: большие экраны. */
+@media (min-width: 1200px) {
+    .container { max-width: 1180px; padding: 38px; }
+    .forms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 23px; }
+    .intro, .section-description, label { font-size: 17px; }
+    .form-section, .settings-section { padding: 28px; }
+}
+
+/* 992–1199px: планшеты и небольшие ноутбуки. */
+@media (min-width: 992px) and (max-width: 1199px) {
+    body { padding: 24px 18px; }
+    .container { max-width: 960px; padding: 28px; }
+    .forms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .form-section, .settings-section { padding: 22px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 22px; }
+    .intro, .section-description, label { font-size: 17px; }
+    input, select, textarea { padding: 12px; font-size: 16px; }
+}
+
+/* 768–991px: мобильная версия по условиям задания, одна колонка. */
+@media (min-width: 768px) and (max-width: 991px) {
+    body { padding: 20px 16px; }
+    .container { max-width: 720px; padding: 26px 22px; }
+    .forms-grid { grid-template-columns: 1fr; gap: 20px; }
+    .form-section, .settings-section { padding: 24px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 23px; }
+    .intro, .section-description, label { font-size: 18px; }
+    input, select, textarea { min-height: 48px; padding: 13px; font-size: 17px; }
+    button { width: 100%; min-height: 50px; font-size: 17px; }
+    .settings-buttons { flex-direction: column; }
+}
+
+/* Дополнительная компактная настройка для экранов уже 768px. */
+@media (max-width: 767px) {
+    body { padding: 12px; }
+    .container { padding: 22px 16px; border-radius: 12px; }
+    .forms-grid { grid-template-columns: 1fr; gap: 16px; }
+    .form-section, .settings-section { padding: 18px 14px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 21px; }
+    .intro, .section-description, label { font-size: 16px; }
+    input, select, textarea { min-height: 46px; padding: 12px; font-size: 16px; }
+    button { width: 100%; min-height: 48px; font-size: 16px; }
+    .settings-buttons { flex-direction: column; }
+}

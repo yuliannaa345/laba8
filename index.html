@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Формы обратной связи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+    <header class="page-header">
+        <h1 id="pageTitle">Формы обратной связи</h1>
+        <p class="intro">Заполните одну из форм ниже. Первая форма проверяется средствами HTML5, вторая — с помощью JavaScript.</p>
+    </header>
+
+    <div class="forms-grid">
+        <section class="form-section">
+            <h2>Форма заказа обратного звонка</h2>
+            <form id="callbackForm">
+                <div class="field">
+                    <label for="callbackName">Ваше имя</label>
+                    <input type="text" id="callbackName" name="name" placeholder="Например, Анна"
+                           required minlength="2" maxlength="40" pattern="[А-Яа-яЁёA-Za-z\s-]+"
+                           title="Введите имя: минимум 2 буквы, можно использовать пробел и дефис.">
+                </div>
+                <div class="field">
+                    <label for="callbackPhone">Номер телефона</label>
+                    <input type="tel" id="callbackPhone" name="phone" placeholder="+7 900 123-45-67"
+                           required pattern="\+?[0-9\s()\-]{10,20}"
+                           title="Введите номер телефона длиной от 10 до 20 символов.">
+                </div>
+                <div class="field">
+                    <label for="callbackEmail">Электронная почта</label>
+                    <input type="email" id="callbackEmail" name="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="field">
+                    <label for="callbackTime">Удобное время для звонка</label>
+                    <select id="callbackTime" name="time" required>
+                        <option value="">Выберите время</option>
+                        <option value="Утро (9:00–12:00)">Утро (9:00–12:00)</option>
+                        <option value="День (12:00–17:00)">День (12:00–17:00)</option>
+                        <option value="Вечер (17:00–20:00)">Вечер (17:00–20:00)</option>
+                    </select>
+                </div>
+                <button type="submit">Заказать звонок</button>
+            </form>
+            <p id="callbackResult" class="result" aria-live="polite"></p>
+        </section>
+
+        <section class="form-section">
+            <h2>Форма обратной связи</h2>
+            <p class="section-description">Оставьте сообщение, и мы свяжемся с вами.</p>
+            <form id="feedbackForm" novalidate>
+                <div class="field">
+                    <label for="feedbackName">Ваше имя</label>
+                    <input type="text" id="feedbackName" name="feedbackName" placeholder="Введите имя">
+                    <small class="error" id="nameError"></small>
+                </div>
+                <div class="field">
+                    <label for="feedbackEmail">Электронная почта</label>
+                    <input type="text" id="feedbackEmail" name="feedbackEmail" placeholder="Введите email">
+                    <small class="error" id="emailError"></small>
+                </div>
+                <div class="field">
+                    <label for="feedbackAge">Возраст</label>
+                    <input type="number" id="feedbackAge" name="feedbackAge" placeholder="Например, 20">
+                    <small class="error" id="ageError"></small>
+                </div>
+                <div class="field">
+                    <label for="feedbackMessage">Сообщение</label>
+                    <textarea id="feedbackMessage" name="feedbackMessage" rows="4" placeholder="Напишите ваше сообщение"></textarea>
+                    <small class="error" id="messageError"></small>
+                </div>
+                <button type="submit">Отправить сообщение</button>
+            </form>
+            <div id="feedbackResult" class="result" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <section class="settings-section">
+        <h2>Изменение оформления страницы</h2>
+        <p>Эти кнопки демонстрируют изменение CSS-стилей с помощью JavaScript.</p>
+        <div class="settings-buttons">
+            <button type="button" id="backgroundButton">Изменить фон</button>
+            <button type="button" id="titleButton">Изменить цвет заголовка</button>
+        </div>
+    </section>
+    <footer class="page-footer">
+        <p>Лабораторная работа №8. Адаптивная вёрстка с использованием CSS media queries.</p>
+    </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
